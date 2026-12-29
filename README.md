@@ -36,12 +36,29 @@
 - 已完成：2–3 个开源项目对比评估；试跑最佳项目并拍板改造/自建；APScheduler 定时提醒演示；经费台账与四人环境核对；整合第 17 周汇报成稿。
 - 两周交付物：《开源项目对比评估表》、定时任务演示截图、经费台账与问题清单、第 17 周首次进度汇报成稿。
 
-## 目录
+## 仓库结构
 
-- `backend/` 后端骨架（FastAPI + SQLite）
-- `frontend/` 前端骨架（成员 C）
-- `data/` 模拟数据与字段对照表（成员 B）
-- `docs/` 进度报表、汇报材料
+```text
+liqianyue-srtp/
+├── README.md                  # 项目说明、分工与进度（本文件）
+├── backend/                   # 成员 A：后端骨架
+│   ├── main.py                # FastAPI 入口（/health、/api/students）
+│   ├── schema.sql             # SQLite 四表结构
+│   ├── init_db.py             # 建表脚本
+│   ├── llm_reminder_demo.py   # 大模型督促文案链路验证
+│   └── requirements.txt
+├── data/                      # 成员 B：数据标准、模拟集与合并（详见 data/README.md）
+│   ├── 三平台字段对照表.md
+│   ├── generate_mock_data.py  # 模拟数据生成
+│   ├── clean_and_merge.py     # Pandas 清洗合并
+│   ├── raw/                   # 三平台原始模拟表 + 课表计划
+│   └── output/                # 班级学情汇总表
+├── frontend/                  # 成员 C：页面原型与前端骨架
+└── docs/                      # 成员 D：汇报材料与经费台账
+```
+
+- 进度报表网站：https://liqianyue-srtp-progress-k3rz3u5s6a-ue.a.run.app/
+- GitHub 仓库：https://github.com/herobrine314159/liqianyue-srtp
 
 ## 时间节点
 

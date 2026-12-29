@@ -1,4 +1,18 @@
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地数据库与密钥
 *.db
 .env
+
+# Node / 前端构建
 node_modules/
+dist/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
