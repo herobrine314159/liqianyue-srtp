@@ -54,7 +54,12 @@ liqianyue-srtp/
 │   ├── raw/                   # 三平台原始模拟表 + 课表计划
 │   └── output/                # 班级学情汇总表
 ├── frontend/                  # 成员 C：页面原型与前端骨架
-└── docs/                      # 成员 D：汇报材料与经费台账
+└── docs/                      # 成员 D：汇报材料、开源调研、定时任务验证、经费台账
+    ├── 开源调研/
+    ├── 定时任务/
+    ├── 经费与环境/
+    ├── 第17周汇报/
+    └── 协作记录/
 ```
 
 - 进度报表网站：https://liqianyue-srtp-progress-k3rz3u5s6a-ue.a.run.app/
