@@ -2,74 +2,60 @@
 
 面向雨课堂、头歌（EduCoder）、学习通三平台的学习进度提醒系统。先以「人工智能」单门课程跑通流程：学生端学习目标与任务提醒、在线课定时提醒；教师端课表名单导入、定时提醒、基础学情报告导出。
 
-## 团队分工与当前进度
+核心链路：三平台数据导入 → 进度合并 → 落后判定（完成率 <80%）→ 个性化督促文案 → 学生/教师端页面演示。
 
-> 进度与 [SRTP 进度报表网站](https://liqianyue-srtp-progress-k3rz3u5s6a-ue.a.run.app/) 同步（2026-12-29 晚更新）。
-> **团队总进度 83.8%（19/23 项任务已完成）**，当前阶段：第 15–17 周。本周 4 件事完成 3/4（认领角色 ✓、技术路线 ✓、页面草图 ✓、样本数据待向老师确认）。
+- 进度报表网站：https://liqianyue-srtp-progress-k3rz3u5s6a-ue.a.run.app/
+- GitHub 仓库：https://github.com/herobrine314159/liqianyue-srtp
 
-| 成员 | 分工 | 进度 |
-| --- | --- | --- |
-| A 李乾阅（队长） | 统筹 + 后端骨架 + 大模型连通 + 对接老师 | 6/8 · 75% |
-| B 蒋荣杰 | 多平台数据标准 + 模拟数据集 + Pandas 合并 | 5/5 · 100% |
-| C 张恩哲 | 页面原型 + 前端骨架 + ECharts 可视化 | 3/5 · 60% |
-| D 冉聃然 | 开源调研 + 定时任务验证 + 汇报统稿与财务台账 | 5/5 · 100% |
+## 团队分工
 
-### 成员 A 李乾阅（队长）— 统筹 + 后端骨架 + 大模型连通 + 对接老师（6/8，75%）
+| 成员 | 分工 |
+| --- | --- |
+| A 李乾阅（队长） | 统筹 + 后端骨架 + 大模型连通 + 对接老师 |
+| B 蒋荣杰 | 多平台数据标准 + 模拟数据集 + Pandas 合并 |
+| C 张恩哲 | 页面原型 + 前端骨架 + ECharts 可视化 |
+| D 冉聃然 | 开源调研 + 定时任务验证 + 汇报统稿与经费台账 |
 
-- 已完成：建立 GitHub 团队仓库与目录 README；设计 SQLite 四表（students、learning_progress、study_goals、reminders）；FastAPI 后端骨架；上线进度报表网站；拉队友进仓库并带装 Git 跑通提交；大模型 API 跑通「落后进度 → 督促文案」。
-- 待做：向老师要「人工智能通识」脱敏样本数据（或导出表头）；第 17 周提交首次进度汇报。
-- 两周交付物：GitHub 仓库与可运行后端骨架、数据库表结构草案、大模型文案生成截图、第 17 周汇报提交。
-
-### 成员 B 蒋荣杰 — 多平台数据标准 + 模拟数据集 + Pandas 合并（5/5，100%）
-
-- 已完成：三平台字段对照表（雨课堂/头歌/学习通）；统一数据标准 v1 文档；模拟数据集（约 50 名学生，含脱敏字段）；Pandas 导入清洗合并脚本；合并结果汇总表（供看板与判定使用）。成果已提交至仓库 `data/` 目录。
-- 两周交付物：《3 平台字段对照表》、多平台模拟数据集、跑通的 Pandas 合并脚本及导出样例表。
-
-### 成员 C 张恩哲 — 页面原型 + 前端骨架 + ECharts 可视化（3/5，60%）
-
-- 已完成：4 页线框草图（学生端 2 + 教师端 2）；筛选并敲定前端模板；前端最小骨架本地跑通。
-- 待做：学生端页面静态预览；教师看板预览（含 ECharts 完成率图）。
-- 两周交付物：4 张页面线框草图、本地可运行的前端最小骨架、2 张静态界面预览图（含 ECharts）。
-
-### 成员 D 冉聃然 — 开源调研 + 定时任务验证 + 汇报统稿与财务台账（5/5，100%）
-
-- 已完成：2–3 个开源项目对比评估；试跑最佳项目并拍板改造/自建；APScheduler 定时提醒演示；经费台账与四人环境核对；整合第 17 周汇报成稿。
-- 两周交付物：《开源项目对比评估表》、定时任务演示截图、经费台账与问题清单、第 17 周首次进度汇报成稿。
+成员进度不在本仓库维护，见进度报表网站。
 
 ## 仓库结构
 
 ```text
 liqianyue-srtp/
-├── README.md                  # 项目说明、分工与进度（本文件）
+├── README.md                  # 项目说明、分工与结构（本文件）
 ├── backend/                   # 成员 A：后端骨架
 │   ├── main.py                # FastAPI 入口（/health、/api/students）
-│   ├── schema.sql             # SQLite 四表结构
+│   ├── schema.sql             # SQLite 四表：students、learning_progress、study_goals、reminders
 │   ├── init_db.py             # 建表脚本
-│   ├── llm_reminder_demo.py   # 大模型督促文案链路验证
-│   └── requirements.txt
+│   ├── llm_reminder_demo.py   # 落后判定 → 大模型督促文案链路验证（无 key 时退回模板文案）
+│   └── requirements.txt       # fastapi、uvicorn
 ├── data/                      # 成员 B：数据标准、模拟集与合并（详见 data/README.md）
-│   ├── 三平台字段对照表.md
-│   ├── generate_mock_data.py  # 模拟数据生成
-│   ├── clean_and_merge.py     # Pandas 清洗合并
-│   ├── raw/                   # 三平台原始模拟表 + 课表计划
-│   └── output/                # 班级学情汇总表
-├── frontend/                  # 成员 C：页面原型与前端骨架
-└── docs/                      # 成员 D：汇报材料与经费台账
+│   ├── 三平台字段对照表.md      # 雨课堂/头歌/学习通字段标准、清洗规则与后端表映射
+│   ├── generate_mock_data.py  # 30 人「人工智能」多平台模拟数据生成
+│   ├── clean_and_merge.py     # Pandas 清洗、按学号合并、导出班级汇总表
+│   ├── requirements.txt       # pandas、openpyxl
+│   ├── raw/                   # 三平台原始模拟表 + 课表与进度计划
+│   │   ├── course_schedule_and_plan.xlsx
+│   │   ├── yuketang_ai_30.xlsx
+│   │   ├── educoder_ai_30.xlsx
+│   │   └── chaoxing_ai_30.csv
+│   └── output/
+│       └── 人工智能_班级学情汇总表.xlsx
+├── frontend/                  # 成员 C：页面原型与前端骨架（详见 frontend/README.md）
+└── docs/                      # 成员 D：汇报材料与经费台账（详见 docs/README.md）
 ```
-
-- 进度报表网站：https://liqianyue-srtp-progress-k3rz3u5s6a-ue.a.run.app/
-- GitHub 仓库：https://github.com/herobrine314159/liqianyue-srtp
 
 ## 时间节点
 
-- 第 15–17 周（当前）：四人分工推进，两周交付物落地
 - 第 17 周左右：首次进度汇报
-- 寒假：**做出初步 Demo**（三平台模拟数据导入 → 进度合并 → 落后判定 → 个性化提醒文案 → 学生/教师端页面可演示，跑通完整链路）
+- 寒假：**做出初步 Demo**（跑通上述核心链路）
 - 2027 年 3 月初：中期报告
 - 2027 年 5 月底 / 6 月初：完整作品
 - 2027 年 6 月：结题答辩
 
-## 后端运行
+## 运行
+
+后端：
 
 ```bash
 cd backend
@@ -79,3 +65,13 @@ uvicorn main:app --reload
 ```
 
 打开 http://127.0.0.1:8000/health 验证。
+
+数据模块：
+
+```bash
+pip install -r data/requirements.txt
+python data/generate_mock_data.py
+python data/clean_and_merge.py
+```
+
+详见 [data/README.md](data/README.md)。
